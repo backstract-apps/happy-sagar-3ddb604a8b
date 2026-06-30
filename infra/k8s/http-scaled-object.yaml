@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: happy-sagar-3ddb604a8b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-f59441-coll-59fbcbf2733e41f8aaf882f81b33bda6/ # e.g. /infallible-naveen-... happy-sagar-3ddb604a8b/
+  scaleTargetRef:
+    name: happy-sagar-3ddb604a8b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: happy-sagar-3ddb604a8b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
